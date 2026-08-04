@@ -6,7 +6,18 @@ ifneq ($(wildcard $(QCPATH)/uwb),)
 include $(QCPATH)/uwb/build/uwb-vendor-product.mk
 endif
 endif
+
 include vendor/qcom/opensource/bt-kernel/bt_kernel_vendor_board.mk
+
+ifeq (,$(wildcard $(QCPATH)/bluetooth))
+include vendor/qcom/opensource/bt-external/btfm_board.mk
+include vendor/qcom/opensource/bt-external/btfm_product.mk
+
+$(call soong_config_set,qtibtfm,hy22,true)
+
+$(call inherit-product-if-exists, $(QC_PROP_ROOT)/techpack/artifacts/btfm/$(TARGET_BOARD_PLATFORM)/prebuilt.mk)
+endif
+
 ifeq ($(TARGET_USES_QMAA_OVERRIDE_BLUETOOTH), true)
 .PHONY: btfm_tp btfm_tp_package btfm_tp_dlkm
 btfm_tp: btfm_tp_package btfm_tp_dlkm
